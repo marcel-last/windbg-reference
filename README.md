@@ -1,6 +1,6 @@
-# WinDbg x86 Command Reference — OSED / EXP-301
+# WinDbg x86 Command Reference - OSED / EXP-301
 
-A working cheatsheet for Windows user-mode exploit development in WinDbg (x86). Organized by task so you can jump straight to what you need during the exam. Every technique here uses **native WinDbg commands** or **external tools available on Kali Linux** — no third-party debugger plugins. All commands assume 32-bit debugging unless noted.
+A working cheatsheet for Windows user-mode exploit development in WinDbg (x86). Organized by task so you can jump straight to what you need during the exam. Every technique here uses **native WinDbg commands** or **external tools available on Kali Linux** - no third-party debugger plugins. All commands assume 32-bit debugging unless noted.
 
 > Tip: Set up a workspace once and save it (`File > Save Workspace`) so you don't waste exam time re-configuring symbols and windows.
 
@@ -65,10 +65,10 @@ ld <module>                 ; load symbols for a specific module
 | `p` | Step over |
 | `t` | Step into (trace) |
 | `pt` | Step to next `ret` |
-| `gu` | Go up — run until current function returns |
+| `gu` | Go up - run until current function returns |
 | `pa <addr>` | Step until address (over calls) |
 | `ta <addr>` | Trace until address (into calls) |
-| `wt` | Watch and trace — profile a call tree |
+| `wt` | Watch and trace - profile a call tree |
 | `.` | Show current instruction |
 | `~` | List threads |
 | `~<n>s` | Switch to thread n |
@@ -153,7 +153,7 @@ r $ip; u @$ip         ; quick "where am I + what's next"
 ```
 bp <addr>              ; set breakpoint
 bp module!func         ; break on a symbol
-bu module!func         ; deferred (unresolved) breakpoint — survives reload
+bu module!func         ; deferred (unresolved) breakpoint - survives reload
 bl                     ; list breakpoints
 bc *                   ; clear all breakpoints (bc <n> for one)
 bd <n> / be <n>        ; disable / enable
@@ -164,7 +164,7 @@ bp <addr> "command;g"  ; conditional command list (auto-run + continue)
 ```
 ba r4 <addr>     ; break on READ of 4 bytes at addr
 ba w4 <addr>     ; break on WRITE
-ba e1 <addr>     ; break on EXECUTE (1 byte) — catch when your buffer runs
+ba e1 <addr>     ; break on EXECUTE (1 byte) - catch when your buffer runs
 ```
 `ba` uses debug registers (max 4). Perfect for catching the moment shellcode/egg executes or a controlled buffer is accessed.
 
@@ -187,7 +187,7 @@ dds esp L80       ; raw stack walk with symbol resolution
 
 ## 9. Searching Memory (`s`)
 
-The `s` command is central to bad-char analysis, egg location, and gadget hunting — and it's your primary manual tool in place of any plugin.
+The `s` command is central to bad-char analysis, egg location, and gadget hunting - and it's your primary manual tool in place of any plugin.
 
 ```
 s -b <start> L<len> <bytes>     ; byte search
@@ -215,7 +215,7 @@ Get a module's start/end for the range above from `lm m <name>` (see §10).
 
 ```
 lm                   ; list loaded modules (gives base + end address)
-lm m <name>          ; filter by name — read start/end for your s -b range
+lm m <name>          ; filter by name - read start/end for your s -b range
 lmf                  ; list with full path
 !dh <module>         ; dump PE headers (look at DllCharacteristics for ASLR/DEP)
 !dh -f <module>      ; full header dump
@@ -264,7 +264,7 @@ dd esp L40           ; what's under ESP?
                       ;  -> after overwrite, look for 41414141 / your bytes
 ```
 When the exception fires and you've overwritten the handler:
-1. `!exchain` — confirm handler = your controlled value.
+1. `!exchain` - confirm handler = your controlled value.
 2. Find a `POP r32; POP r32; RET` gadget in a non-SEH, non-ASLR module. Get the module range from `lm m <name>`, then search manually:
    ```
    s -b <mod_start> <mod_end> 5? 5? c3
@@ -301,7 +301,7 @@ Read the sequence `01 02 03 ... ff` in order. A byte is **bad** if it is:
 
 Remove each bad byte from your array, resend, and repeat until the full run appears intact in memory. Always test `\x00` (null), and for line/text protocols also suspect `\x0a` (LF), `\x0d` (CR), and sometimes `\x20`/`\xff`.
 
-Tip: diff efficiently by lining up the `db` output against your known sequence — the first divergence is your first bad char.
+Tip: diff efficiently by lining up the `db` output against your known sequence - the first divergence is your first bad char.
 
 ---
 
@@ -320,7 +320,7 @@ msf-pattern_offset -l 2000 -q 41326b41
 ```
 In WinDbg, read the value to feed back:
 ```
-r eip                ; e.g. 41326b41 — pass this to msf-pattern_offset -q
+r eip                ; e.g. 41326b41 - pass this to msf-pattern_offset -q
 .formats 41326b41    ; sanity-check the little-endian byte order
 ```
 Confirm control after setting your offset by placing `42424242` at the EIP position and checking `r eip` = `42424242`.
@@ -366,7 +366,7 @@ dds kernel32!VirtualProtect L1
 ```
 Inspect and single-step the chain as it executes:
 ```
-dds esp L40          ; each dword resolved — verify gadget order on the stack
+dds esp L40          ; each dword resolved - verify gadget order on the stack
 ba e1 <first_gadget> ; break on execute to enter the chain
 t                    ; single-step through gadgets, watching registers with r
 ```
