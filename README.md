@@ -463,7 +463,3 @@ bp module!recv "dd esp L4; g"     ; log args every time recv is hit, keep runnin
 8. **DEP?** `!dh` / `!vprot` → if NX, hand-build a ROP chain via `s -b` gadget hunting (§16).
 9. **Shellcode.** `msfvenom ... -b "<badchars>"` → place in buffer.
 10. **Land it.** `ba e1 <payload>` to verify execution reaches shellcode, then remove BPs and `g`.
-
----
-
-*Reference for OSED / EXP-301 study and authorized testing only. Uses only native WinDbg commands and standard Kali tooling. Commands target 32-bit user-mode debugging; some flags differ under x64 (`dq`, `rax`, WOW64 considerations).*
